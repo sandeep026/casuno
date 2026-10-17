@@ -2,9 +2,7 @@
 name = "casuno"
 version = "0.1.0"
 description = "a python interface from casadi.Opti() to unopy()"
-maintainers = [
-    { name = "sandeep026" }
-]
+maintainers = ["sandeep026"]
 license = "MIT"
 readme = "README.md"
 
