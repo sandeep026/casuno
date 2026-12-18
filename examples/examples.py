@@ -19,21 +19,21 @@ from casuno.opti_problems import registry as models
 # result = solver.optimize(model)
 # print_stats(result=result)
 
-# opti, x0, xsol = models["racecar_ocp"](n=40000, solve=False)
-# model = opti2unomodel(opti=opti, x0=x0)
-# solver = unopy.UnoSolver()
-# solver.set_preset("ipopt")
-# solver.set_option("hessian_model", "exact")
-# solver.set_option("inertia_correction_strategy", "primal")
-# result = solver.optimize(model)
-# print_stats(result=result)
-
-
-opti, x0, xsol = models["hs015_nlp"](solve=False)
+opti, x0, xsol = models["racecar_ocp"](n=5000, solve=False)
 model = opti2unomodel(opti=opti, x0=x0)
 solver = unopy.UnoSolver()
 solver.set_preset("ipopt")
-solver.set_option("hessian_model", "exact")  # better than lbfgs
+solver.set_option("hessian_model", "exact")
 solver.set_option("inertia_correction_strategy", "primal")
 result = solver.optimize(model)
 print_stats(result=result)
+
+
+# opti, x0, xsol = models["hs015_nlp"](solve=False)
+# model = opti2unomodel(opti=opti, x0=x0)
+# solver = unopy.UnoSolver()
+# solver.set_preset("ipopt")
+# solver.set_option("hessian_model", "exact")  # better than lbfgs
+# solver.set_option("inertia_correction_strategy", "primal")
+# result = solver.optimize(model)
+# print_stats(result=result)
