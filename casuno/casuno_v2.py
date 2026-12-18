@@ -1,6 +1,5 @@
 import platform
 import subprocess
-from dataclasses import dataclass
 from typing import Any
 
 import casadi as cs
@@ -9,43 +8,6 @@ import unopy
 
 if platform.system() == "Windows":
     subprocess.run("chcp 65001", shell=True)
-
-
-@dataclass
-class Nlp:
-    x: cs.MX
-    x_lb: cs.DM
-    x_ub: cs.DM
-    g: cs.MX
-    g_lb: cs.DM
-    g_ub: cs.DM
-
-    def __post_init__(self):
-
-        names = ["x_lb", "x_ub", "g_lb", "g_ub"]
-        for name in names:
-            if not isinstance(getattr(self, name), cs.DM):
-                raise TypeError(f"{name} must be a DM")
-
-        names = ["x", "g"]
-        for name in names:
-            if not isinstance(getattr(self, name), (cs.MX)):
-                raise TypeError(f"{name} must be a MX")
-
-        if len(cs.symvar(self.g)) != 1:
-            raise ValueError("g is not constructed using x alone")
-
-        if not (self.x.shape == self.x_lb.shape == self.x_ub.shape):
-            raise ValueError(
-                f"Decision vector dimension ({self.x.shape}) don't match\
-                the bounds x_lb ({self.x_lb.shape}) and x_ub ({self.x_ub.shape})"
-            )
-
-        if not (self.g.shape == self.g_lb.shape == self.g_ub.shape):
-            raise ValueError(
-                f"Constraint vector g dimension ({self.g.shape}) don't match\
-                the bounds g_lb ({self.g_lb.shape}) and g_ub ({self.g_ub.shape})"
-            )
 
 
 def opti2unomodel(opti: cs.Opti, x0: list) -> Any:
@@ -139,7 +101,6 @@ def opti2unomodel(opti: cs.Opti, x0: list) -> Any:
 
     # uno-compatible functions
     def get_objective(x_arr):
-        print(type(x_arr))
         fb_obj.set_arg(0, memoryview(x_arr))
         eval_obj()
         return obj_out_buf[0]
