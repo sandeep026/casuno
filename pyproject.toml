@@ -7,8 +7,8 @@ license = "MIT"
 readme = "README.md"
 
 [tool.poetry.dependencies]
-python = "^3.11"
-casadi = "^3.7.2"
+python = "^3.14"
+casadi = "^3.8.2"
 unopy = "^0.4.5"
 
 
@@ -20,4 +20,3 @@ ruff = "^0.15.12"
 [build-system]
 requires = ["poetry-core"]
 build-backend = "poetry.core.masonry.api"
-

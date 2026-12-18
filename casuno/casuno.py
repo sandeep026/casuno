@@ -1,6 +1,5 @@
 import platform
 import subprocess
-from time import perf_counter as pf
 from typing import Any
 
 import casadi as cs
@@ -13,15 +12,8 @@ if platform.system() == "Windows":
 
 def opti2unomodel(opti: cs.Opti, x0: list) -> Any:
     """
-    Solves a CasADi Opti problem using the Uno solver Python interface.
-
-    all constraints assumed to be nonlinear (no simple bounds in opti)
-    bound vectors are constant
-
-    min. f
-    s.t  lbg<=g<=ubg
+    translate casadi opti to unopy object
     """
-    t1 = pf()
     # extract decision vector objective constraint metadata
     x = opti.x
     f = opti.f
@@ -46,9 +38,7 @@ def opti2unomodel(opti: cs.Opti, x0: list) -> Any:
     H_sp = H_lower.sparsity()
     hessian_row_indices, hessian_column_indices = H_sp.get_triplet()
     num_hessian_nonzeros = H_sp.nnz()
-    H_nz = H_lower[H_sp]
-    jit_op = {"jit": False, "jit_cleanup": True, "compiler": "shell"}
-    H_func = cs.Function("H", [x, lam_f, lam_g], [H_nz], jit_op)
+    H_func = cs.Function("H", [x, lam_f, lam_g], [H_lower])
     # based on example for unopy types of arguments for these funcs. need clarity
     if ng == 0:
         mult_arr = cs.DM([])
@@ -61,17 +51,17 @@ def opti2unomodel(opti: cs.Opti, x0: list) -> Any:
     grad_L = cs.gradient(lag, x)
     v_sym = cs.MX.sym("v", opti.nx)
     h_v_prod = cs.jtimes(grad_L, x, v_sym)
-    hv_func = cs.Function("hv", [x, lam_f, lam_g, v_sym], [h_v_prod], jit_op)
+    hv_func = cs.Function("hv", [x, lam_f, lam_g, v_sym], [h_v_prod])
 
     def lagrangian_hessian_operator(x_arr, obj_multiplier, mult_arr, v_arr, hv_vals):
         res = hv_func(x_arr, obj_multiplier, mult_arr, v_arr).full().flatten()
         hv_vals[:] = res
 
     # casadi funcs. to unopy funcs.
-    obj_func = cs.Function("obj", [x], [f], jit_op)
-    grad_func = cs.Function("grad", [x], [cs.gradient(f, x)], jit_op)
-    con_func = cs.Function("con", [x], [g], jit_op)
-    jac_func = cs.Function("jac_f", [x], [cs.jacobian(g, x)], jit_op)
+    obj_func = cs.Function("obj", [x], [f])
+    grad_func = cs.Function("grad", [x], [cs.gradient(f, x)])
+    con_func = cs.Function("con", [x], [g])
+    jac_func = cs.Function("jac_f", [x], [cs.jacobian(g, x)])
 
     # jacobian needs only nonzero entries
     # sniff it out using sparsity class
@@ -131,8 +121,6 @@ def opti2unomodel(opti: cs.Opti, x0: list) -> Any:
 
     # guess for decision vector
     model.set_initial_primal_iterate(x0)
-    tnet = pf() - t1
-    print(f"opti2unopy construction time [s]: {tnet}")
     return model
 
 
