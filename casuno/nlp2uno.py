@@ -1,8 +1,14 @@
+import platform
+import subprocess
+
 import casadi as cs
 import numpy as np
 import unopy
 
 from casuno.nlp import Nlp
+
+if platform.system() == "Windows":
+    subprocess.run("chcp 65001", shell=True)
 
 
 def get_callbacks(nlp: Nlp):

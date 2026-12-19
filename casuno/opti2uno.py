@@ -10,7 +10,7 @@ if platform.system() == "Windows":
     subprocess.run("chcp 65001", shell=True)
 
 
-def opti2unomodel(opti: cs.Opti, x0: list) -> Any:
+def opti2uno(opti: cs.Opti, x0: list) -> Any:
     """
     translate casadi opti to unopy object
     """
@@ -165,10 +165,3 @@ def print_stats(result) -> None:
     print(f"Objective Value    : {result.solution_objective}")
     print(f"cpu                : {result.cpu_time}")
     print(f"iterations         : {result.number_iterations}")
-
-
-#    from cProfile import Profile
-#    import pstats
-#    with Profile() as p:
-#    stats=pstats.Stats(p).sort_stats('cumtime')
-#    stats.print_stats(50)

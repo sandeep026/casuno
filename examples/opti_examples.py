@@ -1,5 +1,3 @@
-from time import perf_counter as pf
-
 import casadi as cs
 
 registry = {}
@@ -46,7 +44,6 @@ def kelly_ocp(n=200, solve=False) -> tuple:
     tuple
         (opti,initial guess)
     """
-    t1 = pf()
     N = n  # number of control intervals
     opti = cs.Opti()  # Optimization problem
     W = opti.variable(3, N + 1)
@@ -76,11 +73,9 @@ def kelly_ocp(n=200, solve=False) -> tuple:
     if solve:
         opti.solver("ipopt", {"ipopt.print_level": 3})
         sol = opti.solve()
-        print(f"opti construction+ IPOPT solve time [s]: {pf() - t1}")
         ini = get_initial(opti=opti)
         ret = (opti, ini, sol)
     else:
-        print(f"opti construction time [s]: {pf() - t1}")
         ini = get_initial(opti=opti)
         ret = (opti, ini, None)
 
@@ -101,7 +96,6 @@ def racecar_ocp(n=200, solve=False) -> tuple:
     tuple
         (opti,initial guess)
     """
-    t1 = pf()
     N = n
     opti = cs.Opti()
     X = opti.variable(2, N + 1)
@@ -138,11 +132,9 @@ def racecar_ocp(n=200, solve=False) -> tuple:
     if solve:
         opti.solver("ipopt", {"ipopt.print_level": 3})
         sol = opti.solve()
-        print(f"opti construction+ IPOPT solve time [s]: {pf() - t1}")
         ini = get_initial(opti=opti)
         ret = (opti, ini, sol)
     else:
-        print(f"opti construction time [s]: {pf() - t1}")
         ini = get_initial(opti=opti)
         ret = (opti, ini, None)
 
@@ -152,7 +144,6 @@ def racecar_ocp(n=200, solve=False) -> tuple:
 @register
 def hs015_nlp(solve=False) -> tuple:
     # optimal value -306.5
-    t1 = pf()
     opti = cs.Opti()
     x = opti.variable()
     y = opti.variable()
@@ -166,11 +157,9 @@ def hs015_nlp(solve=False) -> tuple:
     if solve:
         opti.solver("ipopt", {"ipopt.print_level": 3})
         sol = opti.solve()
-        print(f"opti construction+ IPOPT solve time [s]: {pf() - t1}")
         ini = get_initial(opti=opti)
         ret = (opti, ini, sol)
     else:
-        print(f"opti construction time [s]: {pf() - t1}")
         ini = get_initial(opti=opti)
         ret = (opti, ini, None)
 
