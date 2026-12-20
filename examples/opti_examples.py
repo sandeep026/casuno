@@ -1,12 +1,5 @@
 import casadi as cs
 
-registry = {}
-
-
-def register(func):
-    registry[func.__name__] = func
-    return func
-
 
 def get_initial(opti: cs.Opti) -> list:
     """
@@ -30,7 +23,6 @@ def get_initial(opti: cs.Opti) -> list:
 # if ocp, pass number of discretization intervals as argument
 # solve - create optimization problem in opti and solve with IPOPT
 # test - return the nlp solution from ipopt
-@register
 def kelly_ocp(n=200, solve=False) -> tuple:
     """
     kelly block problem
@@ -82,7 +74,6 @@ def kelly_ocp(n=200, solve=False) -> tuple:
     return ret
 
 
-@register
 def racecar_ocp(n=200, solve=False) -> tuple:
     """
     racecar problem from casadi repo.
@@ -141,8 +132,7 @@ def racecar_ocp(n=200, solve=False) -> tuple:
     return ret
 
 
-@register
-def hs015_nlp(solve=False) -> tuple:
+def hs015(solve=False) -> tuple:
     # optimal value -306.5
     opti = cs.Opti()
     x = opti.variable()

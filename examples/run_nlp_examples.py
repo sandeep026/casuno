@@ -1,11 +1,9 @@
 import unopy
-from nlp_examples import make_hs015
+from nlp_examples import hs015
 
 from casuno.nlp2uno import print_stats, set_unomodel
 
-nlp, x0 = make_hs015()
-# nlp, x0 = racecar_ocp(n=100)
-# unomodel = casuno(nlp, x0)
+nlp, x0 = hs015()
 unomodel = set_unomodel(nlp, x0, True)
 solver = unopy.UnoSolver()
 solver.set_preset("filtersqp")

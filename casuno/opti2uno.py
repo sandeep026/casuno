@@ -10,7 +10,7 @@ if platform.system() == "Windows":
     subprocess.run("chcp 65001", shell=True)
 
 
-def opti2uno(opti: cs.Opti, x0: list) -> Any:
+def opti2uno(opti: cs.Opti, x0: list, hvp: bool = False) -> Any:
     """
     translate casadi opti to unopy object
     """
@@ -152,7 +152,9 @@ def opti2uno(opti: cs.Opti, x0: list) -> Any:
         lagrangian_hessian,
     )
     model.set_lagrangian_sign_convention(unopy.MULTIPLIER_NEGATIVE)
-    # model.set_lagrangian_hessian_operator(lagrangian_hessian_operator)
+
+    if hvp:
+        model.set_lagrangian_hessian_operator(lagrangian_hessian_operator)
 
     # guess for decision vector
     model.set_initial_primal_iterate(x0)
