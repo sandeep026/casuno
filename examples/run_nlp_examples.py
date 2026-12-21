@@ -1,15 +1,49 @@
 import unopy
-from nlp_examples import hs015
+
+# from casuno import opti2unomodel, print_stats
+from nlp_examples import hs015, hs071
 
 from casuno.nlp2uno import print_stats, set_unomodel
 
-nlp, x0 = hs015()
-unomodel = set_unomodel(nlp, x0, True)
-solver = unopy.UnoSolver()
-solver.set_preset("filtersqp")
-solver.set_option("QP_solver", "BQPD")
-solver.set_option("hessian_model", "exact")
-# solver.set_option("inertia_correction_strategy", "primal")
-result = solver.optimize(unomodel)
-print("-" * 50)
-print_stats(result=result)
+
+def preset_ipopt(nlp, x0):
+    model = set_unomodel(nlp=nlp, x0=x0)
+    solver = unopy.UnoSolver()
+    solver.set_preset("ipopt")
+    solver.set_option("hessian_model", "exact")  # better than lbfgs
+    solver.set_option("inertia_correction_strategy", "primal")
+    result = solver.optimize(model)
+    return result
+
+
+def preset_filtersqp(nlp, x0):
+    model = set_unomodel(nlp=nlp, x0=x0)
+    solver = unopy.UnoSolver()
+    solver.set_preset("filtersqp")
+    solver.set_option("hessian_model", "exact")  # better than lbfgs
+    solver.set_option("inertia_correction_strategy", "primal")
+    result = solver.optimize(model)
+    return result
+
+
+def preset_filtersqp_hvp(nlp, x0):
+    model = set_unomodel(nlp=nlp, x0=x0, hvp=False)
+    solver = unopy.UnoSolver()
+    solver.set_preset("filtersqp")
+    solver.set_option("hessian_model", "exact")  # better than lbfgs
+    solver.set_option("inertia_correction_strategy", "primal")
+    result = solver.optimize(model)
+    return result
+
+
+presets = [preset_ipopt, preset_filtersqp, preset_filtersqp_hvp]
+nlp_problems = [hs071, hs015]
+
+for problem in nlp_problems:
+    nlp, x0 = problem()
+    model = set_unomodel(nlp=nlp, x0=x0)
+    solver = unopy.UnoSolver()
+    for preset in presets:
+        result = preset(nlp, x0)
+        print_stats(result=result)
+        print("-" * 100)

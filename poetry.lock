@@ -388,65 +388,67 @@ files = [
 
 [[package]]
 name = "unopy"
-version = "0.4.17"
+version = "0.5.0"
 description = "With Uno, finally take full control of your SQP/barrier solver for nonlinearly constrained optimization"
 optional = false
 python-versions = "*"
 groups = ["main"]
 files = [
-    {file = "unopy-0.4.17-cp310-cp310-macosx_15_0_arm64.whl", hash = "sha256:2e353f26422f6c3facb7bd68588cc57516bb1e711847d6b05dd69fd35f27ada5"},
-    {file = "unopy-0.4.17-cp310-cp310-macosx_15_0_x86_64.whl", hash = "sha256:d99122376785e081b7316958bcbb78fe554d66da22ed8e024e6a8c90ebf416f3"},
-    {file = "unopy-0.4.17-cp310-cp310-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:89dca3fa9ee67d6f292745b5495a745bfdb4dc2d9b43780c4113084b8f853672"},
-    {file = "unopy-0.4.17-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:26c8a8e053b1fdd3c5c4f1216731e7d7171e322844af2f2c121205af8cfbb249"},
-    {file = "unopy-0.4.17-cp310-cp310-win_amd64.whl", hash = "sha256:c9eb387f3f1d85072da9bb5bf7c38da09a1f18356afd19001e66495af753bb90"},
-    {file = "unopy-0.4.17-cp311-cp311-macosx_15_0_arm64.whl", hash = "sha256:925c14e5a07fd727cc385b185cd6a83f84e2f1796386aebee6088537d57660ed"},
-    {file = "unopy-0.4.17-cp311-cp311-macosx_15_0_x86_64.whl", hash = "sha256:34bf6dc7a7dc3a719d14679fbab2920307f03a7058b4f297daf81bf032cc5a50"},
-    {file = "unopy-0.4.17-cp311-cp311-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:f1fe5d9f13cb37188d5a95a9f55fc61e0b7b9c446dedf67a0848375a81e44d02"},
-    {file = "unopy-0.4.17-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:3b344af502fc4bf4b12bc21140027cd7ad51b813cff9c788d0bc5e5d62dca8ff"},
-    {file = "unopy-0.4.17-cp311-cp311-win_amd64.whl", hash = "sha256:bcf20c57f30338dced169ecb76f92f74519902ba283435a24010b8d0e34f86db"},
-    {file = "unopy-0.4.17-cp312-cp312-macosx_15_0_arm64.whl", hash = "sha256:b27e191b6b2b3a88fd8c1e6e4d7130465a01611c2f98374d45dc03855be6d12c"},
-    {file = "unopy-0.4.17-cp312-cp312-macosx_15_0_x86_64.whl", hash = "sha256:a8d4e0e71d503b6d4013bf53a50ee0b4be5c2eb79c63a56d92bf41e095f07024"},
-    {file = "unopy-0.4.17-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:01124a49295d8a0abb084fbdbafaabb69134ff8198b8d46321086e87a9d8d5d9"},
-    {file = "unopy-0.4.17-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:8092fd08f30bfbbf1cf4f226af719f7980a7660452f1aea93170d8e9626b672f"},
-    {file = "unopy-0.4.17-cp312-cp312-win_amd64.whl", hash = "sha256:8bdb9963a615f044962cf686f0f4190703feeaaa3e7911abd210c8104de6189b"},
-    {file = "unopy-0.4.17-cp313-cp313-macosx_15_0_arm64.whl", hash = "sha256:32e462d9342dcc96761b9ca908151998647fa7beb07e9b3669ae294c05b2542f"},
-    {file = "unopy-0.4.17-cp313-cp313-macosx_15_0_x86_64.whl", hash = "sha256:9edf256400a6abb11666bc1e38be62e6d94fe58aafcbb156b406eb997605dbc4"},
-    {file = "unopy-0.4.17-cp313-cp313-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:5df40ed4f49e0326bd91b02dd359fb6f3e65beeb76e4dcd4cc193c684da69925"},
-    {file = "unopy-0.4.17-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:aabcf825073081c9800de534098b87e72da6118d66d7bcdedbdf165bfc6c5865"},
-    {file = "unopy-0.4.17-cp313-cp313-win_amd64.whl", hash = "sha256:5e25f1ce5cad0b080eb146141040c4656fc2366ae5eab7b5cba7aa0bbdb62ccb"},
-    {file = "unopy-0.4.17-cp314-cp314-macosx_15_0_arm64.whl", hash = "sha256:b58e4f629afae783cb95d539860ba8e3558e58744faf80b8ec1b4c031fa9dcb0"},
-    {file = "unopy-0.4.17-cp314-cp314-macosx_15_0_x86_64.whl", hash = "sha256:7707618c928b3b954d47ae552cd570e3c985deb564f9fc39d3d9371f5c3ec71f"},
-    {file = "unopy-0.4.17-cp314-cp314-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:413dcb76a842e817d0d601c5476f9cbdbae8a3a0873088d4afcf1428cf7f8baa"},
-    {file = "unopy-0.4.17-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:0a65eb1caed89dd0f63090fa831ad356a7bc5e7815ac78d3f2bdc437eadc22e1"},
-    {file = "unopy-0.4.17-cp314-cp314-win_amd64.whl", hash = "sha256:5c4af565a5b322652e97b29962be477f405a6f4175d4a2827eec52bb07811cba"},
-    {file = "unopy-0.4.17-cp314-cp314t-macosx_15_0_arm64.whl", hash = "sha256:fb29085befc2ce2d396c9f97e03e3ceeba853dc7cf4dd5f789ee226b7ff99d50"},
-    {file = "unopy-0.4.17-cp314-cp314t-macosx_15_0_x86_64.whl", hash = "sha256:11546356b00c038838dbcc5eec80b7e576c6075d458d7c999f3af7c48913cb15"},
-    {file = "unopy-0.4.17-cp314-cp314t-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:ae0fbe441f9cc6fee58d1d395d953dfd2e31494201cb5a96b58f44407afc5363"},
-    {file = "unopy-0.4.17-cp314-cp314t-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:1eef8ab29f7e7b4efd2f44da28befc58fb27d0b8e2e6716f2a9a46e977d3f78b"},
-    {file = "unopy-0.4.17-cp315-cp315-macosx_15_0_arm64.whl", hash = "sha256:a19c811dfc58c7467a4fe759e1789b31c2e583047fc87275dd719d5687b9948f"},
-    {file = "unopy-0.4.17-cp315-cp315-macosx_15_0_x86_64.whl", hash = "sha256:5cde1b7280075565cac8a767b06ac9cbc559c1c79d445c42d276242b037bdc61"},
-    {file = "unopy-0.4.17-cp315-cp315-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:eae27fed97c96cf1277e0687c44f3c063a7175e1829371cd138b2636d3d88884"},
-    {file = "unopy-0.4.17-cp315-cp315-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:9a0496e85b4a093c6e968f89c9fce481aa1ec08e5e1d494d296af9303a686397"},
-    {file = "unopy-0.4.17-cp315-cp315-win_amd64.whl", hash = "sha256:8e100070e69b483c27c7dddc503cbfdb296c5bca3dfbae932ccccdd84689b227"},
-    {file = "unopy-0.4.17-cp315-cp315t-macosx_15_0_arm64.whl", hash = "sha256:edde9204ebaf2d0e67fb3e78d200d86bd31e01c59e70ca6b6addfe7ac8fea3a9"},
-    {file = "unopy-0.4.17-cp315-cp315t-macosx_15_0_x86_64.whl", hash = "sha256:acf5d5622c9d04a82533289e19550b2942713a4858f94dafbd7200c167788778"},
-    {file = "unopy-0.4.17-cp315-cp315t-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:c0efc2a6b63cfbfebc55d2891cb8a68cb5487384e013c647bf93f5652ee3b3e8"},
-    {file = "unopy-0.4.17-cp315-cp315t-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:879dcfe3d255ad8ed59ba11d91bca7df35c8f601ccef699878264c79b1c0c207"},
-    {file = "unopy-0.4.17-cp39-cp39-macosx_15_0_arm64.whl", hash = "sha256:dbabab5a82cab2c823b6b74bd51ad8fe2a4b8d1321fc363756c4e876427ead3c"},
-    {file = "unopy-0.4.17-cp39-cp39-macosx_15_0_x86_64.whl", hash = "sha256:11d7e906c9f43855c7b763292c5c330e8867947c3c775903391953be280ba13e"},
-    {file = "unopy-0.4.17-cp39-cp39-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:5075d9ce015fc5d4ab2bdc4d654de36354a3c12b5f3554b57838fe2591d64f0b"},
-    {file = "unopy-0.4.17-cp39-cp39-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:70b60faf45830649e50b4cac5807f25c57f7c5ae43d598b2c1d3bfd6b0cf658a"},
-    {file = "unopy-0.4.17-cp39-cp39-win_amd64.whl", hash = "sha256:051a5fa94afc5fde1e9f74f0adc42d2665d9071d8825079b7874861dc19359a0"},
-    {file = "unopy-0.4.17.tar.gz", hash = "sha256:6ddeeb5b80ffa671dbf1b587b41525ce989f780977a8d78b3eae12da4972a478"},
+    {file = "unopy-0.5.0-cp310-cp310-macosx_15_0_arm64.whl", hash = "sha256:692781e3cf9e7f729228c23b172a4596d27d521fbf7967eefab6a10ed4c21f15"},
+    {file = "unopy-0.5.0-cp310-cp310-macosx_15_0_x86_64.whl", hash = "sha256:6e5e0357d547bee2e2360b535b7b100d99ca87ffa631360c49b89270a8980aed"},
+    {file = "unopy-0.5.0-cp310-cp310-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:3054b8ce0fc1ccd7db81c8435f8a0e12d8213b2a0704ed96872c92b34cd19d5d"},
+    {file = "unopy-0.5.0-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:9626dc1785b656d0aa06b999bb698f70bae178f2f0baa32bc083272de47cc9bc"},
+    {file = "unopy-0.5.0-cp310-cp310-win_amd64.whl", hash = "sha256:f975fe010dc42e0448295c280b34c8636eb9e9a82e81bb9bef65c0e0e088f786"},
+    {file = "unopy-0.5.0-cp311-cp311-macosx_15_0_arm64.whl", hash = "sha256:bd110faeb0d0499a3474803868db25aca49c1a13caafda3a69c46bd46ae31190"},
+    {file = "unopy-0.5.0-cp311-cp311-macosx_15_0_x86_64.whl", hash = "sha256:a2fba77e243cfe9226cd1ddd22770beb38acdb92fc0525c9a9427d30dfa455c1"},
+    {file = "unopy-0.5.0-cp311-cp311-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:d1852717a06142ec6e64b92a9109c01515437071c9640be5af2a08f6e5efccb3"},
+    {file = "unopy-0.5.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:4451d2563fd36308d63c61c679d3bc3785a0ccb5997d4fbeb06d2ed4eb7f40bd"},
+    {file = "unopy-0.5.0-cp311-cp311-win_amd64.whl", hash = "sha256:21b674c0035c9fb0e4e9110cc822f38806128d1761af61188946751d47b015ed"},
+    {file = "unopy-0.5.0-cp312-cp312-macosx_15_0_arm64.whl", hash = "sha256:f7a49a5a2cbf9111676bda86bd8d84eec2fbc7f22a1cba0779d0db925e63ddae"},
+    {file = "unopy-0.5.0-cp312-cp312-macosx_15_0_x86_64.whl", hash = "sha256:02dce0d64b690a4dc2fb786c0496f7de1ece8c1998bd64aa70dfa7c008ebb869"},
+    {file = "unopy-0.5.0-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:ad7cc1acb592ba2efd4b1c9611adb79e890d2a6459d31b83ec57f4f483044a45"},
+    {file = "unopy-0.5.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:d9d966a48327ff8b1c4bd6b6b7a7217b6c860c4deb25bd78566bd197234dbe84"},
+    {file = "unopy-0.5.0-cp312-cp312-win_amd64.whl", hash = "sha256:1ebbf72c8866b0a4406a4a368de7c848cd4020e0aba6da76add658eb5a028340"},
+    {file = "unopy-0.5.0-cp313-cp313-macosx_15_0_arm64.whl", hash = "sha256:8c7189c48e323d9c9c292e608e55f047a5676c12a68a1d92c7bec2c684820831"},
+    {file = "unopy-0.5.0-cp313-cp313-macosx_15_0_x86_64.whl", hash = "sha256:8c2f2bfc12757c0e371dcbb3560c356b0ae281f38a702292be586c237ccc9ddc"},
+    {file = "unopy-0.5.0-cp313-cp313-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:37bdc875634bd64356e2ae4a002f1ddb15bf2c6383429a997a4c77b7d28d8f27"},
+    {file = "unopy-0.5.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:4d4319d827169d1eaac192168c58c6466710e24ae0b3518e408c182487bcbf2e"},
+    {file = "unopy-0.5.0-cp313-cp313-win_amd64.whl", hash = "sha256:ce031613cdf35e1208d19e04c797f0f65cbcbb54f334c40734d10b81ebd54a81"},
+    {file = "unopy-0.5.0-cp314-cp314-macosx_15_0_arm64.whl", hash = "sha256:df134dae8ffbaf14ffaab476ad768fc98b6ea774c3287cb4037a4200c7c15e8a"},
+    {file = "unopy-0.5.0-cp314-cp314-macosx_15_0_x86_64.whl", hash = "sha256:a384e5c0b883fa7d981ed6a5741255fb7e3eff9262479662f3ce03142a652b01"},
+    {file = "unopy-0.5.0-cp314-cp314-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:8a6a178bb3e4d89ae1d8a2e95cfaac76db9bf1dc4c318a2512db6545974d10d4"},
+    {file = "unopy-0.5.0-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:b03229459ae258eb50d05fdc9b977862f49345bc1cf169356d0be9cdd0e6fc69"},
+    {file = "unopy-0.5.0-cp314-cp314-win_amd64.whl", hash = "sha256:a15062c84fc8a2eb084514493be80a814e92d178f6f6f3227e71aa4602365f16"},
+    {file = "unopy-0.5.0-cp314-cp314t-macosx_15_0_arm64.whl", hash = "sha256:1b0512ccd86e11480e332ca5c3cdda20d23c8b0cee59d5d011c5c167780a7f98"},
+    {file = "unopy-0.5.0-cp314-cp314t-macosx_15_0_x86_64.whl", hash = "sha256:b34a8706d7f753b799bf687593d9a4ca283ac4f33fe6083cfa52a4eee1d1cc18"},
+    {file = "unopy-0.5.0-cp314-cp314t-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:0e8bab1eb2810879c201b28f87d7edff431c3873477fa77d66d377bf5b080bdc"},
+    {file = "unopy-0.5.0-cp314-cp314t-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:ccdd9f247a537cd7c1085a5de0864ffa48e4f1bd7e12e428a6643379572c7d83"},
+    {file = "unopy-0.5.0-cp315-cp315-macosx_15_0_arm64.whl", hash = "sha256:1deaa3e32a719ee96771820084c0db41423e804bc286649cdb1a0d1fee9b5ed1"},
+    {file = "unopy-0.5.0-cp315-cp315-macosx_15_0_x86_64.whl", hash = "sha256:3eb90ac639040f721108d4d8d4feaa039a3f13b0c6e174ea365d095020bef971"},
+    {file = "unopy-0.5.0-cp315-cp315-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:c4d14007937a2a983b67e9eba150184cbb3e085735ddb0dc0b9a28f3a4f86f20"},
+    {file = "unopy-0.5.0-cp315-cp315-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:c8ca9fcefc85f4a40875a687e6759d3eea60acd6af487700e01fc93011bc3fa9"},
+    {file = "unopy-0.5.0-cp315-cp315-win_amd64.whl", hash = "sha256:4c349a656aad6f2c9315c8244347810e8c653d0cac7444716333ef07d15c2f2a"},
+    {file = "unopy-0.5.0-cp315-cp315t-macosx_15_0_arm64.whl", hash = "sha256:974ddce598b48e53420cc836bb576b2a51516159102526978c74d313e9dfc588"},
+    {file = "unopy-0.5.0-cp315-cp315t-macosx_15_0_x86_64.whl", hash = "sha256:0b5c083a2188e8e5e5abd3a3d462584a36df24ffc4ddc9ae594c217aad8ba523"},
+    {file = "unopy-0.5.0-cp315-cp315t-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:b39df2d33a52a668d4adf4380b5fb6800c16da94acdba5ce235bb8eac3c55654"},
+    {file = "unopy-0.5.0-cp315-cp315t-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:545bd6ca439a9a8a28e821fec07d5973df35a442dd8fd41aacca9f5c57385f6c"},
+    {file = "unopy-0.5.0-cp39-cp39-macosx_15_0_arm64.whl", hash = "sha256:983c61baac4e6ae54b5b2e8f37fcdbaaee1ca015e749350af3ee9398a4e5b422"},
+    {file = "unopy-0.5.0-cp39-cp39-macosx_15_0_x86_64.whl", hash = "sha256:c4cf89cb9b165aa7ff61424f75a488a20bb715cb041146729368bee7d1a66cf6"},
+    {file = "unopy-0.5.0-cp39-cp39-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:ff1910d05bfa99bb55ab38cafe15f3965b8c0c182495248e2abea8722a86d4a6"},
+    {file = "unopy-0.5.0-cp39-cp39-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:99a5720d69932be1b8aeaf9e179583fd81271eef1f9e10a4d34bfa56f6e829d2"},
+    {file = "unopy-0.5.0-cp39-cp39-win_amd64.whl", hash = "sha256:171e4c088bcfef701e128472ad9fd8de7eafbfe340b2d109e7095c70a548a278"},
+    {file = "unopy-0.5.0.tar.gz", hash = "sha256:2b29c6317963af45d9d492999afcdbcef46bf669e23a50272a5dd539bbf0b957"},
 ]
 
 [package.dependencies]
 numpy = "*"
 
 [package.extras]
+gemseo = ["gemseo (>=6.3)", "scipy (>=1.8)"]
+scipy = ["scipy (>=1.8)"]
 test = ["pytest"]
 
 [metadata]
 lock-version = "2.1"
 python-versions = "^3.14"
-content-hash = "b037c5a611d41376e92de17cb45d5c10d89ee6823f33116096c9e5231a198284"
+content-hash = "0fc303a8940ec218f60357a02f92196dcf87625fbd710f07b981143a0ae5af24"

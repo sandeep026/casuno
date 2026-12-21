@@ -24,7 +24,7 @@ def get_callbacks(nlp: Nlp):
         ng = g.numel()
         lam_g = cs.MX.sym("lam_g", ng, 1)
         lag_g = cs.dot(lam_g, g)
-        lag = lag_f + lag_g
+        lag = lag_f - lag_g
     else:
         ng = 0
         constraints = {}

@@ -113,15 +113,16 @@ def racecar_ocp(n=200, solve=False) -> tuple:
     limit = cs.Function("limit", [us], [1 - 0.5 * cs.sin(2 * cs.pi * us)]).map(
         N + 1, "serial"
     )
-    opti.subject_to(speed <= limit(pos))
+    inf = 1e16
+    opti.subject_to(opti.bounded(-inf, speed - limit(pos), 0))
     opti.subject_to(opti.bounded(0, U, 1))
     opti.subject_to(pos[0] == 0)
     opti.subject_to(speed[0] == 0)
     opti.subject_to(pos[-1] == 1)
-    opti.subject_to(T >= 0)
+    opti.subject_to(opti.bounded(0, T, inf))
     opti.set_initial(opti.x, 1 * cs.DM.ones(opti.nx, 1))
     if solve:
-        opti.solver("ipopt", {"ipopt.print_level": 3})
+        opti.solver("uno", {"uno.preset": "ipopt"})
         sol = opti.solve()
         ini = get_initial(opti=opti)
         ret = (opti, ini, sol)
@@ -139,13 +140,14 @@ def hs015(solve=False) -> tuple:
     y = opti.variable()
     objective = 100 * (y - x**2) ** 2 + (1 - x) ** 2
     opti.minimize(objective)
-    opti.subject_to(x * y >= 1)
-    opti.subject_to(x + y**2 >= 0)
-    opti.subject_to(x <= 0.5)
+    inf = 1e16  # cs.DM.inf()
+    opti.subject_to(opti.bounded(0, x * y - 1, inf))
+    opti.subject_to(opti.bounded(0, x + y**2, inf))
+    opti.subject_to(opti.bounded(-inf, x - 0.5, 0))
     opti.set_initial(x, -2)
     opti.set_initial(y, 1)
     if solve:
-        opti.solver("ipopt", {"ipopt.print_level": 3})
+        opti.solver("ipopt", {"ipopt.print_level": 5})
         sol = opti.solve()
         ini = get_initial(opti=opti)
         ret = (opti, ini, sol)
@@ -154,3 +156,7 @@ def hs015(solve=False) -> tuple:
         ret = (opti, ini, None)
 
     return ret
+
+
+if __name__ == "__main__":
+    racecar_ocp(n=100, solve=True)
