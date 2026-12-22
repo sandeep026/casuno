@@ -22,7 +22,7 @@ def preset_filtersqp(nlp, x0):
     solver = unopy.UnoSolver()
     solver.set_preset("filtersqp")
     solver.set_option("hessian_model", "exact")  # better than lbfgs
-    solver.set_option("inertia_correction_strategy", "primal")
+    # solver.set_option("inertia_correction_strategy", "primal")
     result = solver.optimize(model)
     return result
 
@@ -32,7 +32,6 @@ def preset_filtersqp_hvp(nlp, x0):
     solver = unopy.UnoSolver()
     solver.set_preset("filtersqp")
     solver.set_option("hessian_model", "exact")  # better than lbfgs
-    solver.set_option("inertia_correction_strategy", "primal")
     result = solver.optimize(model)
     return result
 

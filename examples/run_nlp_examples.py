@@ -26,17 +26,28 @@ def preset_filtersqp(nlp, x0):
     return result
 
 
-def preset_filtersqp_hvp(nlp, x0):
-    model = set_unomodel(nlp=nlp, x0=x0, hvp=False)
+def preset_filtersqp_highs(nlp, x0):
+    model = set_unomodel(nlp=nlp, x0=x0)
     solver = unopy.UnoSolver()
     solver.set_preset("filtersqp")
+    solver.set_option("QP_solver", "HIPO")
     solver.set_option("hessian_model", "exact")  # better than lbfgs
     solver.set_option("inertia_correction_strategy", "primal")
     result = solver.optimize(model)
     return result
 
 
-presets = [preset_ipopt, preset_filtersqp, preset_filtersqp_hvp]
+def preset_filtersqp_hvp(nlp, x0):
+    model = set_unomodel(nlp=nlp, x0=x0, hvp=False)
+    solver = unopy.UnoSolver()
+    solver.set_preset("filtersqp")
+    solver.set_option("hessian_model", "exact")  # better than lbfgs
+    result = solver.optimize(model)
+    return result
+
+
+presets = [preset_filtersqp_highs]
+presets2 = [preset_ipopt, preset_filtersqp, preset_filtersqp_hvp]
 nlp_problems = [hs071, hs015]
 
 for problem in nlp_problems:

@@ -30,7 +30,7 @@ def racecar_ocp_v2(n: int = 200):
     T = cs.MX.sym("T")
 
     x_var = cs.vertcat(cs.vec(X), cs.vec(U), T)
-    inf = cs.DM.inf()
+    inf = float("inf")
 
     x_lb = cs.vertcat(
         cs.DM([-inf] * (2 * (N + 1))),
