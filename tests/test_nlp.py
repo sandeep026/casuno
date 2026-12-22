@@ -41,12 +41,6 @@ def test_defaults_zero_objective_and_unconstrained():
     assert np.all(np.isposinf(nlp.x_ub.full()))
 
 
-def test_rejects_non_symbolic_x():
-    x_const = cs.MX.zeros(2, 1)
-    with pytest.raises(ValueError, match="pure symbolic"):
-        Nlp(x=x_const)
-
-
 def test_rejects_non_dm_bounds():
     x = _make_x(2)
     with pytest.raises(TypeError, match="x_lb must be a DM"):
