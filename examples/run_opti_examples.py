@@ -17,12 +17,31 @@ def preset_ipopt(nlp, x0):
     return result
 
 
+def preset_ipopt_hipo(nlp, x0):
+    model = set_unomodel(nlp=nlp, x0=x0)
+    solver = unopy.UnoSolver()
+    solver.set_preset("ipopt")
+    solver.set_option("linear_solver", "HIPO")  # better than lbfgs
+    solver.set_option("inertia_correction_strategy", "primal")
+    result = solver.optimize(model)
+    return result
+
+
 def preset_filtersqp(nlp, x0):
     model = set_unomodel(nlp=nlp, x0=x0)
     solver = unopy.UnoSolver()
     solver.set_preset("filtersqp")
     solver.set_option("hessian_model", "exact")  # better than lbfgs
-    # solver.set_option("inertia_correction_strategy", "primal")
+    result = solver.optimize(model)
+    return result
+
+
+def preset_filterslp(nlp, x0):
+    model = set_unomodel(nlp=nlp, x0=x0)
+    solver = unopy.UnoSolver()
+    solver.set_preset("filterslp")
+    solver.set_option("LP_solver", "HIGHS")  # better than lbfgs
+    solver.set_option("hessian_model", "exact")  # better than lbfgs
     result = solver.optimize(model)
     return result
 
@@ -36,7 +55,13 @@ def preset_filtersqp_hvp(nlp, x0):
     return result
 
 
-presets = [preset_ipopt, preset_filtersqp, preset_filtersqp_hvp]
+presets = [
+    preset_ipopt,
+    preset_ipopt_hipo,
+    preset_filtersqp,
+    preset_filtersqp_hvp,
+    preset_filterslp,
+]
 opti_problems = [racecar_ocp, kelly_ocp]
 
 for problem in opti_problems:
