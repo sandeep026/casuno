@@ -15,11 +15,11 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v4
 
-      - name: Set up Python 3.11
+      - name: Set up Python 3.14
         uses: actions/setup-python@v5
         with:
           # Hardcoded to 3.11
-          python-version: '3.11'
+          python-version: '3.14'
 
       - name: Install main dep
         run: pip install .
