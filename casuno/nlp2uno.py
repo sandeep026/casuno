@@ -230,5 +230,5 @@ def print_stats(result) -> None:
     print(f"Optimization Status: {result.optimization_status}")
     print(f"Solution Status    : {result.solution_status}")
     print(f"Objective Value    : {result.solution_objective}")
-    print(f"cpu                : {result.cpu_time}")
+    print(f"cpu                : {result.solve_time}")
     print(f"iterations         : {result.number_iterations}")
